@@ -34,3 +34,19 @@ fetch("https://jsonplaceholder.typicode.com/users/1")
 ```
 
 ![Ejercicio3_evidencia](src/Screenshot_Ejercicio3.PNG)
+
+## Ejercicio 4
+
+* Pedir datos con async/await
+```js
+// ===== Ejercicio 4: async/await =====
+async function cargarUsuario() {
+    const res = await fetch("https://jsonplaceholder.typicode.com/users/2");
+    const usuario = await res.json();
+    console.log("Usuario 2:", usuario.name);
+}
+
+cargarUsuario();
+```
+
+![Ejercicio4_evidencia](src/Screenshot_Ejercicio4.PNG)
