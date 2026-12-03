@@ -54,7 +54,7 @@ async function probarError() {
         const datos = await res.json();
         console.log("Datos recibidos:", datos);
     } catch (error) {
-        
+        console.log("Ocurrió un error:", error.message);
     }
 }
 
@@ -63,3 +63,24 @@ probarError();
 
 ![Ejercicio5_1_evidencia](src/Screenshot_Ejercicio5_1.PNG)
 ![Ejercicio5_2_evidencia](src/Screenshot_Ejercicio5_2.PNG)
+
+## Ejercicio 6 - Mostrar los datos en la página
+
+```js
+// ===== Ejercicio 6: mostrar en la página =====
+async function mostrarUsuarios() {
+    const lista = document.querySelector("#lista");
+    try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        const usuarios = await res.json();
+        lista.innerHTML = usuarios
+        .map(u => `<li>${u.name} - ${u.email}</li>`)
+        .join("");
+    } catch (error) {
+        lista.innerHTML = "<li>No se pudo cargar la información</li>";
+    }
+}
+mostrarUsuarios();
+```
+
+![Ejercicio6_evidencia](src/Screenshot_Ejercicio6.PNG)

@@ -17,13 +17,28 @@ cargarUsuario();
 
 // ===== Ejercicio 5: try/catch =====
 async function probarError() {
-try {
-const res = await fetch("https://jsonplaceholder.typicode.com/usuarios");
-if (!res.ok) throw new Error("No se encontró la información");
-const datos = await res.json();
-console.log("Datos recibidos:", datos);
-} catch (error) {
-console.log("Ocurrió un error:", error.message);
-}
+    try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/usuarios");
+        if (!res.ok) throw new Error("No se encontró la información");
+        const datos = await res.json();
+        console.log("Datos recibidos:", datos);
+    } catch (error) {
+        console.log("Ocurrió un error:", error.message);
+    }
 }
 probarError();
+
+// ===== Ejercicio 6: mostrar en la página =====
+async function mostrarUsuarios() {
+    const lista = document.querySelector("#lista");
+    try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        const usuarios = await res.json();
+        lista.innerHTML = usuarios
+        .map(u => `<li>${u.name} - ${u.email}</li>`)
+        .join("");
+    } catch (error) {
+        lista.innerHTML = "<li>No se pudo cargar la información</li>";
+    }
+}
+mostrarUsuarios();
