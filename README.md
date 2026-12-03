@@ -1,12 +1,8 @@
 # Laboratorio 10
 
-## Ejercicio 1
+## Ejercicio 1 - Creación del proyecto
 
-* Creación del proyecto
-
-## Ejercicio 2
-
-### Conexión a Dirección API
+## Ejercicio 2 - Conexión a Dirección API
 
 > **API** stands for **Application Programming Interface**—a set of rules and protocols that lets different software programs communicate and share data with each other. It acts as a messenger or contract between two systems, defining how one program asks for information or actions and how the other responds
 
@@ -21,9 +17,7 @@ Abrir APIs públicas en el navegador
 ![Users](src/Screenshot_User_1.PNG)
 
 
-## Ejercicio 3
-
-* Pedir datos con fetch y .then()
+## Ejercicio 3 - Pedir datos con fetch y .then()
 
 ```js
 // ===== Ejercicio 3: fetch con .then() =====
@@ -35,9 +29,7 @@ fetch("https://jsonplaceholder.typicode.com/users/1")
 
 ![Ejercicio3_evidencia](src/Screenshot_Ejercicio3.PNG)
 
-## Ejercicio 4
-
-* Pedir datos con async/await
+## Ejercicio 4- Pedir datos con async/await
 ```js
 // ===== Ejercicio 4: async/await =====
 async function cargarUsuario() {
@@ -50,3 +42,24 @@ cargarUsuario();
 ```
 
 ![Ejercicio4_evidencia](src/Screenshot_Ejercicio4.PNG)
+
+## Ejercicio 5 - Controlar errores con try/catch
+
+```js
+// ===== Ejercicio 5: try/catch =====
+async function probarError() {
+    try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/usuarios");
+        if (!res.ok) throw new Error("No se encontró la información");
+        const datos = await res.json();
+        console.log("Datos recibidos:", datos);
+    } catch (error) {
+        
+    }
+}
+
+probarError();
+```
+
+![Ejercicio5_1_evidencia](src/Screenshot_Ejercicio5_1.PNG)
+![Ejercicio5_2_evidencia](src/Screenshot_Ejercicio5_2.PNG)

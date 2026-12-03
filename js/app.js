@@ -14,3 +14,16 @@ async function cargarUsuario() {
 }
 
 cargarUsuario();
+
+// ===== Ejercicio 5: try/catch =====
+async function probarError() {
+try {
+const res = await fetch("https://jsonplaceholder.typicode.com/usuarios");
+if (!res.ok) throw new Error("No se encontró la información");
+const datos = await res.json();
+console.log("Datos recibidos:", datos);
+} catch (error) {
+console.log("Ocurrió un error:", error.message);
+}
+}
+probarError();
