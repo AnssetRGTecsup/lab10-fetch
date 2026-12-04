@@ -84,3 +84,7 @@ mostrarUsuarios();
 ```
 
 ![Ejercicio6_evidencia](src/Screenshot_Ejercicio6.PNG)
+
+## Tarea
+
+[Readme de la Tarea](Tarea/TAREA.md)
